@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>バレまっせ ― 浮気・不倫調査サポート</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+  :root {
+    --black: #111110;
+    --white: #FAFAF8;
+    --gray: #6B6B67;
+    --gray-light: #E8E8E4;
+    --accent: #E8593C;
+    --accent-dark: #C04128;
+    --accent-light: #FDF0ED;
+    --line-green: #00B900;
+    --line-green-dark: #009600;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 480px;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 56px 24px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    color: var(--accent);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    letter-spacing: -.01em;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: #A8A8A4;
+    margin-bottom: 32px;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--line-green);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background .15s;
+  }
+
+  .hero-cta:hover { background: var(--line-green-dark); }
+
+  .hero-cta svg { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+  .hero-note {
+    font-size: 11px;
+    color: #6B6B67;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* ── PAIN ── */
+  .pain {
+    padding: 48px 24px;
+    background: var(--accent-light);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+
+  .pain-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pain-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+    color: var(--black);
+  }
+
+  .pain-item strong {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  /* ── STORY ── */
+  .story {
+    padding: 48px 24px;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .story-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #333;
+  }
+
+  .story-body p { margin-bottom: 16px; }
+  .story-body p:last-child { margin-bottom: 0; }
+
+  .story-body strong { color: var(--black); font-weight: 700; }
+
+  /* ── PLANS ── */
+  .plans {
+    padding: 48px 24px;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .plans .section-label { color: var(--accent); }
+  .plans .section-title { color: var(--white); }
+
+  .plan-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .plan-card {
+    border: 0.5px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+
+  .plan-card.featured {
+    border-color: var(--accent);
+    background: #1A1A18;
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -10px; left: 20px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: .05em;
+  }
+
+  .plan-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #A8A8A4;
+    margin-bottom: 6px;
+    letter-spacing: .05em;
+  }
+
+  .plan-title {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .plan-price {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .plan-price span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #A8A8A4;
+  }
+
+  .plan-desc {
+    font-size: 13px;
+    color: #A8A8A4;
+    line-height: 1.7;
+  }
+
+  /* SNS割 */
+  .sns-discount {
+    background: #1A1A18;
+    border: 0.5px solid #333;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 4px;
+  }
+
+  .sns-discount-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .sns-discount-body {
+    font-size: 12px;
+    color: #A8A8A4;
+    line-height: 1.7;
+  }
+
+  /* ── HOW ── */
+  .how {
+    padding: 48px 24px;
+  }
+
+  .how-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 24px;
+    position: relative;
+  }
+
+  .how-step {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 28px;
+    position: relative;
+  }
+
+  .how-step:last-child { padding-bottom: 0; }
+
+  .how-step::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 36px;
+    bottom: 0;
+    width: 1px;
+    background: var(--gray-light);
+  }
+
+  .how-step:last-child::before { display: none; }
+
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--black);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-content {}
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .step-body {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    padding: 48px 24px;
+    background: var(--gray-light);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 24px;
+  }
+
+  .faq-item {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .faq-q {
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+    list-style: none;
+  }
+
+  .faq-q::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--gray);
+    flex-shrink: 0;
+    transition: transform .2s;
+  }
+
+  .faq-item.open .faq-q::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.8;
+    padding: 0 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .3s ease, padding .3s;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding: 0 16px 16px;
+  }
+
+  /* ── CTA BOTTOM ── */
+  .cta-bottom {
+    padding: 48px 24px;
+    text-align: center;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .cta-bottom .section-title {
+    color: var(--white);
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+
+  .cta-bottom p {
+    font-size: 13px;
+    color: #A8A8A4;
+    margin-bottom: 28px;
+    line-height: 1.8;
+  }
+
+  .cta-line-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--line-green);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 18px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    margin-bottom: 12px;
+    transition: background .15s;
+  }
+
+  .cta-line-btn:hover { background: var(--line-green-dark); }
+  .cta-line-btn svg { width: 24px; height: 24px; fill: #fff; }
+
+  .cta-note {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 24px;
+    font-size: 11px;
+    color: var(--gray);
+    text-align: center;
+    border-top: 1px solid var(--gray-light);
+    line-height: 1.8;
+  }
+
+  /* sticky CTA */
+  .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    padding: 12px 20px 20px;
+    background: linear-gradient(to top, var(--black) 80%, transparent);
+    z-index: 100;
+  }
+
+  .sticky-cta a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--line-green);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px;
+    border-radius: 12px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,185,0,.3);
+  }
+
+  .sticky-cta svg { width: 20px; height: 20px; fill: #fff; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">浮気・不倫調査サポート</p>
+  <h1 class="hero-title">
+    そのモヤモヤ、<br><span>バレまっせ</span>。
+  </h1>
+  <p class="hero-sub">
+    調べたいけど怖い、時間がない、ばれたら困る——<br>
+    そんな人のための、気軽に相談できる調査サポートです。
+  </p>
+  <a href="https://lin.ee/9uE9plp" class="hero-cta">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.070 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    LINEで無料相談する
+  </a>
+  <p class="hero-note">返信は24時間以内 ・ 完全匿名OK</p>
+</section>
+
+<!-- PAIN -->
+<section class="pain">
+  <p class="section-label">こんな悩みありませんか</p>
+  <h2 class="section-title">調べたいのに<br>動けない理由、わかります。</h2>
+  <div class="pain-list">
+    <div class="pain-item">
+      <strong>「探偵って高そう…」</strong>
+      相場がわからなくて最初の一歩が踏み出せない
+    </div>
+    <div class="pain-item">
+      <strong>「調査してることがバレたら怖い」</strong>
+      動こうとして、逆に気づかれたら最悪
+    </div>
+    <div class="pain-item">
+      <strong>「時間がない」</strong>
+      仕事や学校で忙しくて、張り込みなんて無理
+    </div>
+    <div class="pain-item">
+      <strong>「本当に浮気かもわからない…」</strong>
+      確信がないまま探偵に頼む勇気は出ない
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <p class="section-label">代表のはなし</p>
+  <h2 class="section-title">自分が経験したから、<br>始めました。</h2>
+  <div class="story-body">
+    <p>
+      実は私自身、妻の浮気を自分で突き止めた経験があります。<br>
+      あのときの<strong>「もしかして」「でも確信がない」「でも怖い」</strong>という感覚、今でも忘れられません。
+    </p>
+    <p>
+      探偵に頼もうとしたこともありました。でも料金を見てびっくり。問い合わせる勇気も出なかった。<br>
+      結局、自分で調べて、自分で証拠を見つけました。
+    </p>
+    <p>
+      その経験を活かして、<strong>同じ悩みを抱える人の力になりたい</strong>と思いバレまっせを立ち上げました。探偵事務所じゃなく、<strong>「一緒に考えてくれる人」</strong>として。
+    </p>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans">
+  <p class="section-label">料金プラン</p>
+  <h2 class="section-title">相談だけでもOK。<br>まず話してみてください。</h2>
+  <div class="plan-cards">
+    <div class="plan-card">
+      <p class="plan-name">PLAN 01</p>
+      <p class="plan-title">相談プラン</p>
+      <p class="plan-price">¥3,000 <span>〜（税込）</span></p>
+      <p class="plan-desc">LINEで状況をヒアリングし、自分でできる調査の方法をアドバイス。「まず何をすればいいか知りたい」という方に。</p>
+    </div>
+    <div class="plan-card featured">
+      <span class="plan-badge">いちばん人気</span>
+      <p class="plan-name">PLAN 02</p>
+      <p class="plan-title">伴走プラン</p>
+      <p class="plan-price">¥15,000 <span>〜（税込）</span></p>
+      <p class="plan-desc">調査の設計から証拠の集め方まで、一緒に動きます。あなたが動く分、費用を大幅に抑えられます。</p>
+    </div>
+    <div class="plan-card">
+      <p class="plan-name">PLAN 03</p>
+      <p class="plan-title">おまかせプラン</p>
+      <p class="plan-price">¥50,000 <span>〜（税込）</span></p>
+      <p class="plan-desc">張り込みや行動確認など、本格的な調査をすべてお任せ。証拠が必要な方向けです。</p>
+    </div>
+  </div>
+  <div class="sns-discount">
+    <p class="sns-discount-title">📱 SNS投稿で割引あり</p>
+    <p class="sns-discount-body">解決事例をSNSに投稿させていただく場合、料金を割り引きします。顔・場所・個人情報は一切出しません。詳細はLINEでご確認ください。</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how">
+  <p class="section-label">ご依頼の流れ</p>
+  <h2 class="section-title">LINEだけで<br>完結します。</h2>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <p class="step-title">LINEで無料相談</p>
+        <p class="step-body">まず状況を教えてください。匿名OK、話すだけでもOKです。</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <p class="step-title">プランを選ぶ</p>
+        <p class="step-body">状況に合わせて最適なプランをご提案。無理な営業は一切しません。</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <p class="step-title">調査スタート</p>
+        <p class="step-body">LINEでやり取りしながら進めます。進捗はすべて報告します。</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <p class="step-title">結果をお伝えする</p>
+        <p class="step-body">シロでもクロでも、事実だけを正直にお伝えします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <p class="section-label">よくある質問</p>
+  <h2 class="section-title">不安なことは<br>何でも聞いてください。</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">相談していることが相手にバレませんか？</div>
+      <div class="faq-a">バレないよう細心の注意を払って進めます。LINEのやり取りも非公開です。ご不安な点はまず相談で確認できます。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">探偵の資格はありますか？</div>
+      <div class="faq-a">バレまっせは探偵業法に基づく調査事務所ではなく、調査方法のアドバイスと伴走サポートを行うサービスです。GPS設置・盗聴など違法な手段は一切行いません。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">証拠は法的に使えますか？</div>
+      <div class="faq-a">証拠の有効性は状況によって異なります。離婚・慰謝料請求などをお考えの場合は、弁護士への相談と並行されることをおすすめします。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">相談だけで終わってもいいですか？</div>
+      <div class="faq-a">もちろんです。「話を聞いてほしかっただけ」でも全然OK。無理な勧誘は一切しません。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">支払い方法は？</div>
+      <div class="faq-a">銀行振込・PayPay・クレジットカードに対応しています。詳細はLINEにてご案内します。</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BOTTOM -->
+<section class="cta-bottom">
+  <h2 class="section-title">まず、話してみてください。</h2>
+  <p>モヤモヤを一人で抱えなくていいです。<br>匿名でOK、相談だけでもOK。<br>返信は24時間以内にします。</p>
+  <a href="https://lin.ee/9uE9plp" class="cta-line-btn">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.630 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.630 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.070 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    LINEで無料相談する（匿名OK）
+  </a>
+  <p class="cta-note">
+    ※ 違法な調査手段は一切行いません<br>
+    ※ 個人情報は第三者に提供しません
+  </p>
+</section>
+
+<footer>
+  © 2025 バレまっせ｜浮気・不倫調査サポート<br>
+  <span style="font-size:10px">お問い合わせはLINEにて受け付けています</span>
+</footer>
+
+<!-- Sticky LINE CTA -->
+<div class="sticky-cta">
+  <a href="https://lin.ee/9uE9plp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.630 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.630 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.070 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    LINEで無料相談（匿名OK）
+  </a>
+</div>
+
+<script>
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Sticky CTAをスクロールで表示
+const stickyCta = document.querySelector('.sticky-cta');
+window.addEventListener('scroll', () => {
+  stickyCta.style.opacity = window.scrollY > 200 ? '1' : '0';
+  stickyCta.style.pointerEvents = window.scrollY > 200 ? 'auto' : 'none';
+});
+stickyCta.style.opacity = '0';
+stickyCta.style.transition = 'opacity .3s';
+</script>
+
+</body>
+</html>
